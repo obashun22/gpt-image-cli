@@ -11,7 +11,8 @@ OpenAI Image API を使った汎用画像生成 CLI ツール。
 ## セットアップ
 
 ```bash
-cd /Users/obashun22/workspace/line-stamp/tools/gpt-image-cli
+git clone https://github.com/obashun22/gpt-image-cli.git
+cd gpt-image-cli
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -21,6 +22,14 @@ API キーを環境変数に設定：
 
 ```bash
 export OPENAI_API_KEY=sk-...
+```
+
+### alias としてコマンド化（任意）
+
+`~/.zshrc` などに以下を追加すると `gpt-image-cli` でどこからでも呼べます。
+
+```bash
+alias gpt-image-cli="$HOME/path/to/gpt-image-cli/.venv/bin/python3 $HOME/path/to/gpt-image-cli/gpt_image_cli.py"
 ```
 
 ## 使い方
@@ -106,3 +115,8 @@ python3 gpt_image_cli.py \
 - デフォルトモデルは `gpt-image-2` ですが、利用時点で OpenAI 公式に同名モデルが存在しない場合は `-m gpt-image-1` などに切り替えてください。
 - `--background transparent` を使う場合、PNG / WEBP など透過対応フォーマットでの保存を推奨します。
 - API 利用料金は OpenAI のレート（モデル / サイズ / 画質に依存）で課金されます。
+- サイズは 16 の倍数、最大 3840px までを推奨。アスペクト比は 3:1 以下。
+
+## License
+
+[MIT](./LICENSE)
