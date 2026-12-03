@@ -47,7 +47,7 @@ python3 gpt_image_cli.py -p "<プロンプト>" [オプション...]
 | `-p`, `--prompt` | 生成プロンプト（必須） | — |
 | `-i`, `--input` | 参照画像のファイルまたはディレクトリ。省略時はテキストのみで生成 | なし |
 | `-o`, `--output` | 保存先のファイルパスまたはディレクトリ | カレントディレクトリ |
-| `-m`, `--model` | モデル名 | `gpt-image-2` |
+| `-m`, `--model` | モデル名 | `gpt-image-2.6-sunburst` |
 | `-n`, `--n` | 生成枚数 | `1` |
 | `-s`, `--size` | 画像サイズ（例: `1024x1024`, `1024x1536`, `1536x1024`, `auto`） | `auto` |
 | `-q`, `--quality` | 画質（`auto`, `low`, `medium`, `high`） | `auto` |
@@ -104,7 +104,7 @@ python3 gpt_image_cli.py \
 ```bash
 python3 gpt_image_cli.py \
   -p "猫の宇宙飛行士" \
-  -m gpt-image-1 \
+  -m gpt-image-2.6-flare \
   -s 1024x1536 \
   -q high \
   -o ./out/cat_astronaut.png
@@ -112,7 +112,8 @@ python3 gpt_image_cli.py \
 
 ## 注意
 
-- デフォルトモデルは `gpt-image-2` ですが、利用時点で OpenAI 公式に同名モデルが存在しない場合は `-m gpt-image-1` などに切り替えてください。
+- デフォルトモデルは `gpt-image-2.6-sunburst`（精密・やや遅め）です。速さを優先するなら `-m gpt-image-2.6-flare`、旧モデルを使うなら `-m gpt-image-2` などに切り替えてください。
+- `gpt-image-2.6-sunburst` は `--background transparent` に対応しています（`gpt-image-2` は非対応でエラーになります）。
 - `--background transparent` を使う場合、PNG / WEBP など透過対応フォーマットでの保存を推奨します。
 - API 利用料金は OpenAI のレート（モデル / サイズ / 画質に依存）で課金されます。
 - サイズは 16 の倍数、最大 3840px までを推奨。アスペクト比は 3:1 以下。

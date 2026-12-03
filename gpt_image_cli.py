@@ -77,8 +77,8 @@ def parse_args() -> argparse.Namespace:
         help="保存先（ファイルパスまたはディレクトリ）。省略時はカレントディレクトリ",
     )
     parser.add_argument(
-        "-m", "--model", default="gpt-image-2",
-        help="モデル名（デフォルト: gpt-image-2）",
+        "-m", "--model", default="gpt-image-2.6-sunburst",
+        help="モデル名（デフォルト: gpt-image-2.6-sunburst）",
     )
     parser.add_argument(
         "-n", "--n", type=int, default=1, help="生成枚数（デフォルト: 1）",
